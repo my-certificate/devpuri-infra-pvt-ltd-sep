@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Devpuri Infra | Internship Certificate</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    :root {
+      --primary-blue: #1565c0;
+      --light-blue: #42a5f5;
+      --dark-blue: #0d47a1;
+      --accent-orange: #ff8f00;
+      --warm-beige: #f5f5f5;
+      --text-dark: #263238;
+    }
+    
+    body {
+      font-family: 'Georgia', serif;
+      background: linear-gradient(135deg, #e3f2fd 0%, #f5f5f5 100%);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+    
+    header {
+      text-align: center;
+      background: linear-gradient(to right, var(--dark-blue), var(--primary-blue));
+      color: white;
+      padding: 25px 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(to right, var(--accent-orange), #ffecb3, var(--accent-orange));
+    }
+    
+    header h1 {
+      margin: 0;
+      font-size: 36px;
+      letter-spacing: 1.5px;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+    }
+    
+    header p {
+      margin: 8px 0 0;
+      font-style: italic;
+      font-size: 18px;
+      opacity: 0.9;
+    }
+    
+    .nav-tabs {
+      display: flex;
+      justify-content: center;
+      margin: 20px auto 0;
+      max-width: 900px;
+      border-bottom: 1px solid var(--accent-orange);
+    }
+    
+    .nav-tab {
+      padding: 12px 24px;
+      background: #e3f2fd;
+      border: 1px solid var(--accent-orange);
+      border-bottom: none;
+      border-radius: 8px 8px 0 0;
+      cursor: pointer;
+      font-weight: bold;
+      color: var(--dark-blue);
+      transition: all 0.3s ease;
+    }
+    
+    .nav-tab.active {
+      background: var(--primary-blue);
+      color: white;
+    }
+    
+    .nav-tab:hover:not(.active) {
+      background: #bbdefb;
+    }
+    
+    .container {
+      max-width: 900px;
+      margin: 0 auto 40px;
+      background: white;
+      padding: 40px;
+      border-radius: 0 0 12px 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      position: relative;
+      min-height: 600px;
+    }
+    
+    .page {
+      display: none;
+    }
+    
+    .page.active {
+      display: block;
+    }
+    
+    .certificate-title, .verification-title {
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+      margin-bottom: 30px;
+      color: var(--dark-blue);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      position: relative;
+      padding-bottom: 15px;
+    }
+    
+    .certificate-title::after, .verification-title::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 3px;
+      background: linear-gradient(to right, var(--dark-blue), var(--accent-orange), var(--dark-blue));
+    }
+    
+    .certificate-body, .verification-body {
+      font-size: 17px;
+      line-height: 1.7;
+      text-align: justify;
+    }
+    
+    .certificate-id {
+      text-align: center;
+      margin: 20px 0;
+      font-size: 16px;
+      color: var(--dark-blue);
+      font-weight: bold;
+    }
+    
+    .certificate-id span {
+      background: #e3f2fd;
+      padding: 5px 15px;
+      border-radius: 4px;
+      border: 1px dashed var(--primary-blue);
+    }
+    
+    .signature {
+      margin-top: 50px;
+      text-align: right;
+      font-style: italic;
+      position: relative;
+    }
+    
+    .signature strong {
+      display: block;
+      margin-top: 8px;
+      font-size: 18px;
+      color: var(--dark-blue);
+    }
+    
+    .stamp {
+      position: absolute;
+      bottom: -20px;
+      left: 0;
+      width: 120px;
+      height: 120px;
+      border: 3px solid var(--primary-blue);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.9);
+      transform: rotate(-10deg);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+      overflow: hidden;
+    }
+    
+    .stamp-text {
+      font-weight: bold;
+      color: var(--primary-blue);
+      font-size: 14px;
+      letter-spacing: 1px;
+      text-align: center;
+      line-height: 1.2;
+    }
+    
+    .stamp-signature {
+      font-family: 'Dancing Script', cursive;
+      font-size: 12px;
+      color: var(--dark-blue);
+      margin-top: 5px;
+    }
+    
+    .stamp::after {
+      content: "";
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      border: 2px dashed var(--primary-blue);
+      border-radius: 50%;
+    }
+    
+    .qr-container {
+      position: absolute;
+      bottom: 30px;
+      left: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .qr-code {
+      width: 100px;
+      height: 100px;
+      background: white;
+      padding: 8px;
+      border: 1px solid var(--accent-orange);
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .qr-code img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    
+    .qr-label {
+      text-align: center;
+      font-size: 10px;
+      margin-top: 5px;
+      color: var(--dark-blue);
+      font-weight: bold;
+    }
+    
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid #e3f2fd;
+      color: var(--dark-blue);
+      font-size: 14px;
+    }
+    
+    .building-decoration {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      opacity: 0.1;
+      z-index: 0;
+    }
+    
+    .building-1 {
+      top: 20px;
+      right: 30px;
+    }
+    
+    .building-2 {
+      bottom: 100px;
+      left: 30px;
+      transform: scaleX(-1);
+    }
+    
+    @media print {
+      body { background: white; }
+      .container { box-shadow: none; }
+      .nav-tabs { display: none; }
+      .page { display: block; }
+      .qr-code { display: block; }
+    }
+    
+    @media (max-width: 768px) {
+      .container {
+        padding: 20px;
+        margin: 0 15px 30px;
+      }
+      
+      .certificate-title, .verification-title {
+        font-size: 24px;
+      }
+      
+      .stamp {
+        width: 100px;
+        height: 100px;
+      }
+      
+      .stamp-text {
+        font-size: 12px;
+      }
+      
+      .stamp-signature {
+        font-size: 10px;
+      }
+      
+      .qr-code {
+        width: 80px;
+        height: 80px;
+        bottom: 20px;
+        left: 20px;
+      }
+      
+      .building-decoration {
+        display: none;
+      }
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <h1>DEVPURI INFRA PRIVATE LIMITED</h1>
+    <p>Building Tomorrow's Landmarks</p>
+  </header>
+
+  <div class="nav-tabs">
+    <div class="nav-tab active" data-target="certificate">Internship Certificate</div>
+    <div class="nav-tab" data-target="verification">Verification Letter</div>
+  </div>
+
+  <div class="container">
+    <!-- Building decorations -->
+    <div class="building-decoration building-1">
+      <svg viewBox="0 0 100 100" fill="var(--primary-blue)">
+        <path d="M20,90 L20,40 L40,40 L40,20 L60,20 L60,40 L80,40 L80,90 L20,90 Z M30,80 L30,50 L40,50 L40,80 L30,80 Z M50,80 L50,30 L60,30 L60,80 L50,80 Z M70,80 L70,50 L80,50 L80,80 L70,80 Z"/>
+      </svg>
+    </div>
+    
+    <div class="building-decoration building-2">
+      <svg viewBox="0 0 100 100" fill="var(--primary-blue)">
+        <path d="M20,90 L20,40 L40,40 L40,20 L60,20 L60,40 L80,40 L80,90 L20,90 Z M30,80 L30,50 L40,50 L40,80 L30,80 Z M50,80 L50,30 L60,30 L60,80 L50,80 Z M70,80 L70,50 L80,50 L80,80 L70,80 Z"/>
+      </svg>
+    </div>
+
+    <!-- Certificate Page -->
+    <div id="certificate" class="page active">
+      <div class="certificate-title">INTERNSHIP CERTIFICATE</div>
+      
+      <div class="certificate-id">
+        Certificate ID: <span>DPI-MS-2025-0873</span>
+      </div>
+      
+      <div class="certificate-body">
+        <p>This is to certify that <strong>Ms. Nitya Singh Rathore</strong>, a student of <strong>Bachelor of Business Administration (BBA)</strong>, has successfully completed her internship at <strong>Devpuri Infra Private Limited</strong> from <strong>1st September 2025 to 31st October 2025</strong> as a <strong>Marketing & Sales Intern</strong>.</p>
+        
+        <p>During her internship, she played a key role in Devpuri's marketing and sales efforts, supporting strategies to promote the company's residential and commercial projects. She demonstrated strong skills in market research, customer engagement, and sales planning, which significantly contributed to our outreach efforts. Her performance was marked by creativity, strategic thinking, and a results-oriented approach.</p>
+        
+        <p>We appreciate her efforts and wish her great success in all her future endeavors.</p>
+      </div>
+
+      <div class="signature">
+        <div class="stamp">
+          <div class="stamp-text">VERIFIED</div>
+          <div class="stamp-signature">A. Sharma</div>
+        </div>
+        <strong>Marketing Director</strong>
+        <br>Devpuri Infra Private Limited
+      </div>
+      
+      <div class="qr-container">
+        <div class="qr-code" id="qrCode">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=https://my-certificate.github.io/devpuri-infra-pvt-ltd-site/" alt="QR Code">
+        </div>
+        <div class="qr-label">Scan to verify</div>
+      </div>
+      
+      <div class="footer">
+        <p>This certificate is issued by Devpuri Infra Private Limited</p>
+      </div>
+    </div>
+
+    <!-- Verification Page -->
+    <div id="verification" class="page">
+      <div class="verification-title">To Whomsoever It May Concern</div>
+      
+      <div class="certificate-id">
+        Reference ID: <span>DPI-MS-2025-0873</span>
+      </div>
+      
+      <div class="verification-body">
+        <p>It is our pleasure to provide this verification letter for <strong>Ms. Nitya Singh Rathore</strong>, who has successfully completed her internship with <strong>Devpuri Infra Private Limited</strong> as a <strong>Marketing & Sales Intern</strong> for the period of <strong>1st September 2025 to 31st October 2025</strong>.</p>
+        
+        <p>During her internship, Nitya showed outstanding commitment to our organization's marketing and sales objectives. She actively participated in developing marketing strategies, conducting market research, and implementing sales initiatives for the company's residential and commercial projects. Her work contributed significantly to enhancing our brand visibility and market reach.</p>
+        
+        <p>We found her to be creative, analytical, and results-driven, with excellent communication skills. She demonstrated strong potential in marketing strategy and customer relationship management.</p>
+        
+        <p>We sincerely appreciate her contributions and wish her great success in her professional journey ahead.</p>
+      </div>
+
+      <div class="signature">
+        <div class="stamp">
+          <div class="stamp-text">VERIFIED</div>
+          <div class="stamp-signature">A. Sharma</div>
+        </div>
+        <strong>Marketing Director</strong><br>
+        Devpuri Infra Private Limited
+      </div>
+      
+      <div class="footer">
+        <p>This verification letter is issued by Devpuri Infra Private Limited</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const tabs = document.querySelectorAll('.nav-tab');
+      
+      tabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+          // Remove active class from all tabs
+          tabs.forEach(t => t.classList.remove('active'));
+          
+          // Add active class to clicked tab
+          this.classList.add('active');
+          
+          // Hide all pages
+          document.querySelectorAll('.page').forEach(page => {
+            page.classList.remove('active');
+          });
+          
+          // Show the target page
+          const targetId = this.getAttribute('data-target');
+          document.getElementById(targetId).classList.add('active');
+        });
+      });
+      
+      // Make QR code clickable
+      const qrCodeElement = document.getElementById('qrCode');
+      const websiteUrl = 'https://my-certificate.github.io/devpuri-infra-pvt-ltd-site/';
+      
+      qrCodeElement.addEventListener('click', function() {
+        window.open(websiteUrl, '_blank');
+      });
+    });
+  </script>
+</body>
+</html>
